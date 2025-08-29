@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: infofiscus_marketo_landing_dev
+    description: "Infofiscus Marketo landing data from Snowflake"
+    database: infofiscus_marketo_landing_dev
+    schema: marketo
+    tables:
+      - name: leads
+        description: "Raw Marketo leads data"

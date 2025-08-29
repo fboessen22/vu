@@ -1,0 +1,18 @@
+marketo_project:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: VUHL-VUHL_AZURE_C.snowflakecomputing.com
+      user: Fred.Boessen
+      
+      # Key pair authentication
+      private_key_path: C:\Users\Fred.Boessen\.ssh\fred_boessen_snowflake_key.p8
+      private_key_passphrase: DumpTruckDumped     # Only needed if key has passphrase
+      
+      role: DATAENGINEER                              # Replace with your role
+      warehouse: data_engineer_wh_xsmall                     # Replace with your warehouse
+      database: infofiscus_marketo_landing_dev
+      schema: marketo
+      threads: 4
+      keepalives_idle: 240

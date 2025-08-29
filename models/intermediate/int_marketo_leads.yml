@@ -1,0 +1,284 @@
+version: 2
+
+models:
+  - name: int_marketo_leads
+    description: "Intermediate model for Marketo leads data with 133 selected columns matching SQL Server SSIS design"
+    config:
+      materialized: view
+    columns:
+      - name: id
+        description: "Unique identifier for the lead"
+        tests:
+          - not_null
+          - unique
+
+      - name: email
+        description: "Lead's email address"
+        tests:
+          - not_null
+
+      - name: firstName
+        description: "Lead's first name"
+
+      - name: lastName
+        description: "Lead's last name"
+
+      - name: fullname
+        description: "Lead's full name"
+
+      - name: phone
+        description: "Lead's primary phone number"
+
+      - name: mobilePhone
+        description: "Lead's mobile phone number"
+
+      - name: address
+        description: "Lead's street address"
+
+      - name: city
+        description: "Lead's city"
+
+      - name: state
+        description: "Lead's state"
+
+      - name: postalCode
+        description: "Lead's postal/zip code"
+
+      - name: createdAt
+        description: "Timestamp when the lead was created in Marketo"
+        tests:
+          - not_null
+
+      - name: updatedAt
+        description: "Timestamp when the lead was last updated in Marketo"
+
+      - name: leadScore
+        description: "Marketo lead scoring value"
+
+      - name: relativeScore
+        description: "Relative lead score compared to other leads"
+
+      - name: relativeUrgency
+        description: "Relative urgency score for the lead"
+
+      - name: urgency
+        description: "Lead urgency indicator"
+
+      - name: priority
+        description: "Lead priority level"
+
+      - name: lead_source
+        description: "Original source of the lead"
+
+      - name: lead_type
+        description: "Classification type of the lead"
+
+      - name: lead_owner_email
+        description: "Email of the assigned lead owner"
+
+      - name: lead_owner_first_name
+        description: "First name of the assigned lead owner"
+
+      - name: lead_owner_last_name
+        description: "Last name of the assigned lead owner"
+
+      - name: lead_owner_nmls_id
+        description: "NMLS ID of the assigned lead owner"
+
+      - name: isLead
+        description: "Boolean flag indicating if record is a lead"
+
+      - name: isAnonymous
+        description: "Boolean flag indicating if lead is anonymous"
+
+      - name: mktoIsCustomer
+        description: "Marketo flag indicating if lead is a customer"
+
+      - name: mktoIsPartner
+        description: "Marketo flag indicating if lead is a partner"
+
+      - name: unsubscribed
+        description: "Global unsubscribe status"
+
+      - name: email_unsubscribe
+        description: "Email unsubscribe status"
+
+      - name: marketing_unsubscribe
+        description: "Marketing unsubscribe status"
+
+      - name: doNotCall
+        description: "Do not call flag"
+
+      - name: emailInvalid
+        description: "Flag indicating if email is invalid"
+
+      - name: emailInvalidCause
+        description: "Reason why email is marked as invalid"
+
+      - name: marketingSuspended
+        description: "Marketing suspension status"
+
+      - name: blackListed
+        description: "Blacklist status"
+
+      - name: loan_type
+        description: "Type of loan the lead is interested in"
+
+      - name: purpose
+        description: "Purpose of the loan (purchase, refinance, etc.)"
+
+      - name: property_address
+        description: "Address of the property"
+
+      - name: property_city
+        description: "City of the property"
+
+      - name: property_state
+        description: "State of the property"
+
+      - name: property_zip
+        description: "ZIP code of the property"
+
+      - name: purchase_timeframe
+        description: "Timeframe for property purchase"
+
+      - name: first_time_home_buyer
+        description: "Flag indicating if lead is a first-time home buyer"
+
+      - name: Primary_Campaign_ID
+        description: "ID of the primary campaign"
+
+      - name: Primary_Campaign_Code
+        description: "Code of the primary campaign"
+
+      - name: Primary_Campaign_Status
+        description: "Status of the primary campaign"
+
+      - name: Primary_Segment
+        description: "Primary segment classification"
+
+      - name: engagementscore
+        description: "Overall engagement score"
+
+      - name: engagementBand
+        description: "Engagement band classification"
+
+      - name: General_Content_Engagement_Score
+        description: "Engagement score for general content"
+
+      - name: General_Content_Last_Engagement_Date
+        description: "Last engagement date for general content"
+
+      - name: Homebuyer_Content_Engagement_Score
+        description: "Engagement score for homebuyer content"
+
+      - name: Homebuyer_Content_Last_Engagement_Date
+        description: "Last engagement date for homebuyer content"
+
+      - name: HomeOwner_Content_Engagement_Score
+        description: "Engagement score for homeowner content"
+
+      - name: HomeOwner_Content_Last_Engagement_Date
+        description: "Last engagement date for homeowner content"
+
+      - name: HomeSeller_Content_Engagement_Score
+        description: "Engagement score for home seller content"
+
+      - name: HomeSeller_Content_Last_Engagement_Date
+        description: "Last engagement date for home seller content"
+
+      - name: Master_Segment
+        description: "Master segment classification"
+
+      - name: third_party_segment
+        description: "Third party segment classification"
+
+      - name: First_Party_Behavioral_Segment
+        description: "First party behavioral segment"
+
+      - name: Zero_Party_Data_Segment
+        description: "Zero party data segment"
+
+      - name: RecordInsertedDateTimeUTC
+        description: "UTC timestamp when record was inserted"
+
+      - name: RecordUpdatedDateTimeUTC
+        description: "UTC timestamp when record was last updated"
+
+      - name: HASHKEY
+        description: "Hash key for the record"
+
+      - name: crmidentifier
+        description: "CRM system identifier"
+
+      - name: crmstatus
+        description: "Status in CRM system"
+
+      - name: crmstatusreason
+        description: "Reason for CRM status"
+
+      - name: nmls_id
+        description: "NMLS (Nationwide Multistate Licensing System) ID"
+
+      - name: tcpa_consent
+        description: "TCPA (Telephone Consumer Protection Act) consent status"
+
+      - name: preferred_method_of_contact
+        description: "Lead's preferred method of contact"
+
+      - name: military_status
+        description: "Military service status"
+
+      - name: branch_of_military
+        description: "Branch of military service"
+
+      - name: marital_status
+        description: "Marital status"
+
+      - name: credit_rating
+        description: "Credit rating information"
+
+      - name: existing_loan_rate
+        description: "Existing loan interest rate"
+
+      - name: encompass_loan_number
+        description: "Encompass loan tracking number"
+
+      - name: preapp_amount
+        description: "Pre-application loan amount"
+
+      - name: preapp_account_created
+        description: "Pre-application account creation status"
+
+      - name: myvu_enrollment
+        description: "MyVU enrollment status"
+
+      - name: myvu_enrollment_sent_date
+        description: "Date MyVU enrollment was sent"
+
+      - name: opq_id
+        description: "OPQ (Online Pre-Qualification) ID"
+
+      - name: opq_initiated_date
+        description: "Date OPQ was initiated"
+
+      - name: opq_expiration_date
+        description: "OPQ expiration date"
+
+      - name: opq_hash_diy
+        description: "OPQ hash for DIY process"
+
+      - name: original_opq_campaign
+        description: "Original OPQ campaign"
+
+      - name: borroweraddressrupid
+        description: "Borrower address RUP ID"
+
+      - name: borrower_address_rupid_last_updated
+        description: "Last update date for borrower address RUP ID"
+
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - id
+            - email
